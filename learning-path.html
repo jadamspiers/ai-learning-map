@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Learning Path — Ordered Sequence</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #334155;
+            --border: #475569;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+
+            --phase1: #6366f1;
+            --phase1-light: #e0e7ff;
+            --phase2: #0891b2;
+            --phase2-light: #cffafe;
+            --phase3: #059669;
+            --phase3-light: #d1fae5;
+            --phase4: #d97706;
+            --phase4-light: #fef3c7;
+            --phase5: #dc2626;
+            --phase5-light: #fee2e2;
+            --phase6: #7c3aed;
+            --phase6-light: #ede9fe;
+            --phase7: #4b5563;
+            --phase7-light: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e1b4b 100%);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .page-header .subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .nav-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .nav-link:hover { text-decoration: underline; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Dependency graph */
+        .dep-graph {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+        }
+        .dep-graph h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .dep-graph .note {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+        .dep-diagram {
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            white-space: pre;
+            color: var(--text-dim);
+            overflow-x: auto;
+        }
+        .dep-diagram .hl-1 { color: var(--phase1); font-weight: 700; }
+        .dep-diagram .hl-2 { color: var(--phase2); font-weight: 700; }
+        .dep-diagram .hl-3 { color: var(--phase3); font-weight: 700; }
+        .dep-diagram .hl-4 { color: var(--phase4); font-weight: 700; }
+        .dep-diagram .hl-5 { color: var(--phase5); font-weight: 700; }
+        .dep-diagram .hl-6 { color: var(--phase6); font-weight: 700; }
+        .dep-diagram .hl-7 { color: var(--phase7); font-weight: 700; }
+
+        /* Phase sections */
+        .phase {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .phase-badge {
+            padding: 0.3rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+        .phase-info h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .phase-info .phase-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 0.2rem;
+        }
+
+        /* Step cards */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 1rem;
+            transition: border-color 0.15s;
+        }
+        .step:hover {
+            border-color: var(--text-dim);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+        .step-content p {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            margin-bottom: 0.6rem;
+        }
+
+        .step-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .meta-tag {
+            font-size: 0.72rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .tag-prereq {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+        .tag-unlocks {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+        .tag-project {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fcd34d;
+        }
+
+        .topics-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.4rem;
+        }
+        .topic-pill {
+            font-size: 0.72rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            background: var(--surface2);
+            color: var(--text-dim);
+        }
+        .topic-pill.key {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Connector between phases */
+        .phase-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 0;
+            gap: 0.75rem;
+        }
+        .connector-line {
+            height: 2px;
+            flex: 1;
+            max-width: 100px;
+        }
+        .connector-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            font-style: italic;
+        }
+
+        /* Phase colors */
+        .p1 .phase-badge { background: var(--phase1-light); color: var(--phase1); }
+        .p1 .step-number { background: var(--phase1-light); color: var(--phase1); }
+        .p1 .connector-line { background: var(--phase1); opacity: 0.3; }
+
+        .p2 .phase-badge { background: var(--phase2-light); color: var(--phase2); }
+        .p2 .step-number { background: var(--phase2-light); color: var(--phase2); }
+        .p2 .connector-line { background: var(--phase2); opacity: 0.3; }
+
+        .p3 .phase-badge { background: var(--phase3-light); color: var(--phase3); }
+        .p3 .step-number { background: var(--phase3-light); color: var(--phase3); }
+        .p3 .connector-line { background: var(--phase3); opacity: 0.3; }
+
+        .p4 .phase-badge { background: var(--phase4-light); color: var(--phase4); }
+        .p4 .step-number { background: var(--phase4-light); color: var(--phase4); }
+        .p4 .connector-line { background: var(--phase4); opacity: 0.3; }
+
+        .p5 .phase-badge { background: var(--phase5-light); color: var(--phase5); }
+        .p5 .step-number { background: var(--phase5-light); color: var(--phase5); }
+        .p5 .connector-line { background: var(--phase5); opacity: 0.3; }
+
+        .p6 .phase-badge { background: var(--phase6-light); color: var(--phase6); }
+        .p6 .step-number { background: var(--phase6-light); color: var(--phase6); }
+        .p6 .connector-line { background: var(--phase6); opacity: 0.3; }
+
+        .p7 .phase-badge { background: var(--phase7-light); color: var(--phase7); }
+        .p7 .step-number { background: var(--phase7-light); color: var(--phase7); }
+        .p7 .connector-line { background: var(--phase7); opacity: 0.3; }
+
+        /* Fork indicator */
+        .fork-box {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+        .fork-box h3 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+        .fork-box p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+        .fork-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .fork-path {
+            background: var(--surface2);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .fork-path h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+        .fork-path p {
+            font-size: 0.75rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-dim);
+            padding: 2rem;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.75rem; }
+            .step { grid-template-columns: 40px 1fr; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <h1>Learning Path</h1>
+    <div class="subtitle">
+        The recommended order for learning AI/ML from scratch. Each step builds on the ones before it.
+        Follow the numbered sequence &mdash; skip nothing in Phases 1-4.
+    </div>
+    <a class="nav-link" href="index.html">&larr; Back to the full Learning Map (topic details)</a>
+</div>
+
+<div class="container">
+
+    <!-- ===== DEPENDENCY GRAPH ===== -->
+    <div class="dep-graph">
+        <h2>Dependency Graph</h2>
+        <div class="note">Arrows show "must learn before." Items at the same level can be learned in parallel.</div>
+        <div class="dep-diagram">
+<span class="hl-1">Linear Algebra</span> ──────┬──────────────────────────────────────────────────────┐
+                       │                                                      │
+<span class="hl-1">Calculus</span> ───────────────┤                                                      │
+                       │                                                      │
+<span class="hl-1">Probability</span> ───────────┬┘                                                      │
+                       │                                                       │
+                       ▼                                                       │
+                <span class="hl-1">Optimization</span>                                                    │
+                       │                                                       │
+          ┌────────────┤                                                       │
+          ▼            ▼                                                       │
+   <span class="hl-3">Supervised</span>    <span class="hl-3">Unsupervised</span>                                              │
+   <span class="hl-3">Learning</span>      <span class="hl-3">Learning</span>                                                 │
+          │            │                                                       │
+          ├────────────┘                                                       │
+          ▼                                                                    │
+   <span class="hl-3">Model Evaluation</span>                                                           │
+          │                                                                    │
+          ▼                                                                    │
+   <span class="hl-4">Neural Networks</span> ◄──── <span class="hl-2">Python + NumPy</span>                                     │
+          │                                                                    │
+          ├──────────────┬───────────────┐                                     │
+          ▼              ▼               ▼                                     │
+       <span class="hl-5">CNNs</span>          <span class="hl-5">RNNs</span>      <span class="hl-5">Generative</span>                                  │
+          │              │        <span class="hl-5">Models</span>                                       │
+          │              │               │                                     │
+          │              ▼               │                                     │
+          │        <span class="hl-5">Transformers</span> ◄───────┘                                     │
+          │         │         │                                                │
+    ┌─────┤    ┌────┘    ┌────┘                                                │
+    ▼     ▼    ▼         ▼                                                     ▼
+ <span class="hl-6">Computer</span>  <span class="hl-6">3D &</span>   <span class="hl-6">NLP &</span>    <span class="hl-6">Time</span>      <span class="hl-6">RL &</span>      <span class="hl-6">Knowledge</span>
+ <span class="hl-6">Vision</span>  <span class="hl-6">Spatial</span>  <span class="hl-6">LLMs</span>   <span class="hl-6">Series</span>   <span class="hl-6">Simulation</span>  <span class="hl-6">Graphs</span>
+    │       │       │        │          │           │
+    └───────┴───────┴────────┴──────────┴───────────┘
+                             │
+                             ▼
+                     <span class="hl-7">MLOps & Systems</span>
+        </div>
+    </div>
+
+    <!-- ===== PHASE 1 ===== -->
+    <div class="phase p1">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 1</div>
+            <div class="phase-info">
+                <h2>Mathematical Foundations</h2>
+                <div class="phase-subtitle">No prerequisites. Start here. Everything else depends on this.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Linear Algebra</h3>
+                    <p>
+                        Start with scalars, vectors, and matrices. Learn dot products, matrix multiplication,
+                        transpose, and inverse. Then move to eigenvalues/eigenvectors and norms.
+                        This is the language data lives in.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Vectors</span>
+                        <span class="topic-pill key">Matrices</span>
+                        <span class="topic-pill key">Dot Product</span>
+                        <span class="topic-pill">Matrix Multiplication</span>
+                        <span class="topic-pill">Eigenvalues</span>
+                        <span class="topic-pill">Norms (L1, L2)</span>
+                        <span class="topic-pill">SVD</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-unlocks">Unlocks: everything</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Calculus (for ML)</h3>
+                    <p>
+                        Focus on derivatives, partial derivatives, the chain rule, and gradients.
+                        You don't need full calculus &mdash; you need enough to understand how backpropagation works
+                        and why gradient descent finds minima.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Derivatives</span>
+                        <span class="topic-pill key">Chain Rule</span>
+                        <span class="topic-pill key">Gradients</span>
+                        <span class="topic-pill">Partial Derivatives</span>
+                        <span class="topic-pill">Computational Graphs</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-unlocks">Unlocks: Optimization, Backpropagation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Probability & Statistics</h3>
+                    <p>
+                        Learn probability distributions, Bayes' theorem, expectation, variance, and
+                        maximum likelihood estimation. This is the framework for reasoning under uncertainty,
+                        which is what ML does.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Bayes' Theorem</span>
+                        <span class="topic-pill key">Distributions</span>
+                        <span class="topic-pill">Expectation & Variance</span>
+                        <span class="topic-pill">MLE</span>
+                        <span class="topic-pill">Hypothesis Testing</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: basic algebra</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: Model Evaluation, Classification, Anomaly Detection</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Optimization Theory</h3>
+                    <p>
+                        Now combine the above. Gradient descent uses derivatives (Step 2) of a loss function
+                        over parameters (Step 1) to find the most probable model (Step 3).
+                        Learn SGD, learning rates, momentum, Adam. This is how models learn.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Gradient Descent</span>
+                        <span class="topic-pill key">Loss Functions</span>
+                        <span class="topic-pill key">Learning Rate</span>
+                        <span class="topic-pill">SGD</span>
+                        <span class="topic-pill">Adam</span>
+                        <span class="topic-pill">Convex vs Non-convex</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 1-3</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: all model training</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p1">
+        <div class="connector-line"></div>
+        <div class="connector-text">Now you can understand why models work, not just how to call them</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 2 ===== -->
+    <div class="phase p2">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 2</div>
+            <div class="phase-info">
+                <h2>Programming & Data Fluency</h2>
+                <div class="phase-subtitle">Learn in parallel with Phase 1. Practice math concepts in code.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Python</h3>
+                    <p>
+                        If you don't know Python yet, learn the basics: variables, functions, loops, classes,
+                        list comprehensions, file I/O. This is the language of ML. Period.
+                    </p>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-unlocks">Unlocks: everything practical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>NumPy & Pandas</h3>
+                    <p>
+                        NumPy is how you do linear algebra in code. Implement matrix operations from Step 1 in NumPy.
+                        Pandas is how you work with real datasets. Learn DataFrames, indexing, groupby, and merging.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">ndarray</span>
+                        <span class="topic-pill key">Broadcasting</span>
+                        <span class="topic-pill key">DataFrames</span>
+                        <span class="topic-pill">Vectorization</span>
+                        <span class="topic-pill">GroupBy</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Python, Linear Algebra</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Data Preprocessing & Exploration</h3>
+                    <p>
+                        Learn to clean, transform, and prepare data for models. Feature scaling, encoding
+                        categorical variables, handling missing values, train/test splitting.
+                        Practice with real datasets (Kaggle, UCI).
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Normalization / Standardization</span>
+                        <span class="topic-pill">One-Hot Encoding</span>
+                        <span class="topic-pill">Missing Values</span>
+                        <span class="topic-pill">Train/Test Split</span>
+                        <span class="topic-pill">EDA (Exploratory Data Analysis)</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Pandas, Statistics</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: training any model on real data</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p2">
+        <div class="connector-line"></div>
+        <div class="connector-text">You can now load data, explore it, and prepare it for modeling</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 3 ===== -->
+    <div class="phase p3">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 3</div>
+            <div class="phase-info">
+                <h2>Classical Machine Learning</h2>
+                <div class="phase-subtitle">Learn these before deep learning. They're simpler, more interpretable, and still widely used.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <h3>Supervised Learning &mdash; Regression</h3>
+                    <p>
+                        Start with Linear Regression. It's the simplest model and the best way to see
+                        gradient descent in action. Then learn Ridge/Lasso regularization.
+                        Implement it from scratch in NumPy, <em>then</em> use scikit-learn.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Linear Regression</span>
+                        <span class="topic-pill">Polynomial Regression</span>
+                        <span class="topic-pill">Ridge (L2)</span>
+                        <span class="topic-pill">Lasso (L1)</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Optimization, NumPy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">9</div>
+                <div class="step-content">
+                    <h3>Supervised Learning &mdash; Classification</h3>
+                    <p>
+                        Learn Logistic Regression (it's actually classification, not regression).
+                        Then Decision Trees, Random Forests, and SVMs. Understand the bias-variance
+                        tradeoff through these models.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Logistic Regression</span>
+                        <span class="topic-pill key">Decision Trees</span>
+                        <span class="topic-pill key">Random Forests</span>
+                        <span class="topic-pill">SVM</span>
+                        <span class="topic-pill">k-NN</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Step 8 (same framework, different loss)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">10</div>
+                <div class="step-content">
+                    <h3>Model Evaluation</h3>
+                    <p>
+                        Learn this alongside Steps 8-9. Every model you train, evaluate it properly:
+                        cross-validation, precision/recall, F1, confusion matrix, AUC-ROC.
+                        Understand overfitting vs underfitting and why they happen.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Cross-Validation</span>
+                        <span class="topic-pill key">Precision / Recall / F1</span>
+                        <span class="topic-pill key">Bias-Variance Tradeoff</span>
+                        <span class="topic-pill">Confusion Matrix</span>
+                        <span class="topic-pill">AUC-ROC</span>
+                        <span class="topic-pill">Hyperparameter Tuning</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 8-9</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: evaluating any model, ever</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">11</div>
+                <div class="step-content">
+                    <h3>Boosting & Unsupervised Learning</h3>
+                    <p>
+                        Learn Gradient Boosting (XGBoost, LightGBM) &mdash; these win most tabular data competitions
+                        and power our forecasting models. Then learn K-Means, PCA, and Isolation Forest
+                        for clustering and anomaly detection.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">XGBoost / LightGBM</span>
+                        <span class="topic-pill key">K-Means</span>
+                        <span class="topic-pill key">PCA</span>
+                        <span class="topic-pill">DBSCAN</span>
+                        <span class="topic-pill key">Isolation Forest</span>
+                        <span class="topic-pill">t-SNE / UMAP</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 8-10</span>
+                        <span class="meta-tag tag-project">Used in: DSM Deviation Forecaster (LightGBM)</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p3">
+        <div class="connector-line"></div>
+        <div class="connector-text">You can now build, evaluate, and iterate on ML models. Time to go deep.</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 4 ===== -->
+    <div class="phase p4">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 4</div>
+            <div class="phase-info">
+                <h2>Deep Learning Core</h2>
+                <div class="phase-subtitle">Neural networks from scratch. This unlocks all modern AI.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">12</div>
+                <div class="step-content">
+                    <h3>Neural Networks from Scratch</h3>
+                    <p>
+                        Build a neural network in pure NumPy first. Implement forward pass, backpropagation,
+                        and gradient descent manually. Understand every matrix multiplication.
+                        <em>Then</em> switch to a framework. This step is the most important in all of deep learning.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Perceptron</span>
+                        <span class="topic-pill key">MLP</span>
+                        <span class="topic-pill key">Forward Pass</span>
+                        <span class="topic-pill key">Backpropagation</span>
+                        <span class="topic-pill key">Activation Functions (ReLU, Sigmoid, Softmax)</span>
+                        <span class="topic-pill key">Cross-Entropy Loss</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Linear Algebra, Calculus, Optimization, NumPy</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: all deep learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">13</div>
+                <div class="step-content">
+                    <h3>PyTorch</h3>
+                    <p>
+                        Now learn PyTorch: tensors, autograd, nn.Module, DataLoader, training loops.
+                        Re-implement your NumPy neural network in PyTorch. Understand how autograd
+                        replaces your manual backprop.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Tensors</span>
+                        <span class="topic-pill key">Autograd</span>
+                        <span class="topic-pill key">nn.Module</span>
+                        <span class="topic-pill">DataLoader</span>
+                        <span class="topic-pill">GPU / CUDA</span>
+                        <span class="topic-pill">torchvision</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Step 12</span>
+                        <span class="meta-tag tag-project">Our primary framework</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">14</div>
+                <div class="step-content">
+                    <h3>Training Techniques</h3>
+                    <p>
+                        Learn the practical tricks that make deep learning work: Dropout, Batch Normalization,
+                        Data Augmentation, Early Stopping, Learning Rate Scheduling. Then the critical concept:
+                        Transfer Learning &mdash; using a pre-trained model and fine-tuning it on your data.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Dropout</span>
+                        <span class="topic-pill key">Batch Normalization</span>
+                        <span class="topic-pill key">Data Augmentation</span>
+                        <span class="topic-pill key">Transfer Learning</span>
+                        <span class="topic-pill key">Fine-Tuning</span>
+                        <span class="topic-pill">Early Stopping</span>
+                        <span class="topic-pill">LR Scheduling</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-13</span>
+                        <span class="meta-tag tag-project">We fine-tune YOLO, LLMs (LoRA), etc.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p4">
+        <div class="connector-line"></div>
+        <div class="connector-text">You can now train neural networks. Time to learn the architectures.</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 5 ===== -->
+    <div class="phase p5">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 5</div>
+            <div class="phase-info">
+                <h2>Architecture Deep Dives</h2>
+                <div class="phase-subtitle">The four architecture families. Learn them in this order &mdash; each builds context for the next.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">15</div>
+                <div class="step-content">
+                    <h3>CNNs (Convolutional Neural Networks)</h3>
+                    <p>
+                        Learn how convolution extracts spatial features from images. Understand kernels,
+                        feature maps, pooling, stride/padding. Study ResNet's skip connections.
+                        CNNs are the backbone of all computer vision, including YOLO.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Convolution</span>
+                        <span class="topic-pill key">Kernels / Filters</span>
+                        <span class="topic-pill key">Feature Maps</span>
+                        <span class="topic-pill key">Pooling</span>
+                        <span class="topic-pill key">ResNet (skip connections)</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: Computer Vision, Object Detection</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">16</div>
+                <div class="step-content">
+                    <h3>RNNs (Recurrent Neural Networks)</h3>
+                    <p>
+                        Learn how recurrence processes sequential data. Understand the vanishing gradient
+                        problem and how LSTM/GRU solve it with gates. This gives you context for
+                        why Transformers were invented.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Hidden State</span>
+                        <span class="topic-pill key">Vanishing Gradients</span>
+                        <span class="topic-pill key">LSTM</span>
+                        <span class="topic-pill key">GRU</span>
+                        <span class="topic-pill">Seq2Seq</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: Transformers (understanding why attention replaced recurrence)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">17</div>
+                <div class="step-content">
+                    <h3>Transformers & Attention</h3>
+                    <p>
+                        <strong>The most important architecture in modern AI.</strong> Learn self-attention,
+                        multi-head attention, Q/K/V, positional encoding, and the encoder-decoder structure.
+                        Read "Attention Is All You Need." Understand why attention replaced recurrence.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Self-Attention</span>
+                        <span class="topic-pill key">Multi-Head Attention</span>
+                        <span class="topic-pill key">Query / Key / Value</span>
+                        <span class="topic-pill key">Positional Encoding</span>
+                        <span class="topic-pill key">Encoder (BERT)</span>
+                        <span class="topic-pill key">Decoder (GPT)</span>
+                        <span class="topic-pill">Layer Norm</span>
+                        <span class="topic-pill">Residual Connections</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 15-16 (CNNs for context, RNNs for motivation)</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: LLMs, Vision Transformers, all modern AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">18</div>
+                <div class="step-content">
+                    <h3>Generative Models</h3>
+                    <p>
+                        Autoencoders (compression + anomaly detection), VAEs (learned latent spaces),
+                        GANs (adversarial training). Understanding these helps with NeRFs, diffusion models,
+                        and how LLMs generate text.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Autoencoders</span>
+                        <span class="topic-pill key">VAE</span>
+                        <span class="topic-pill key">GANs</span>
+                        <span class="topic-pill">Latent Space</span>
+                        <span class="topic-pill">Diffusion Models</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p5">
+        <div class="connector-line"></div>
+        <div class="connector-text">You now understand all major architectures. Time to specialize.</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 6 ===== -->
+    <div class="phase p6">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 6</div>
+            <div class="phase-info">
+                <h2>Specialization Tracks</h2>
+                <div class="phase-subtitle">These can be learned in parallel depending on your pod assignment. Pick your primary track, then broaden.</div>
+            </div>
+        </div>
+
+        <div class="fork-box">
+            <h3>Choose your primary track based on your pod</h3>
+            <p>Each track maps to a section of our Digital Twin pipeline. Learn your primary first, then explore adjacent tracks.</p>
+            <div class="fork-paths">
+                <div class="fork-path" style="border-left: 3px solid #2563eb;">
+                    <h4 style="color: #60a5fa;">Pod A: Perception & Spatial</h4>
+                    <p style="color: var(--text-dim);">Steps 19 &rarr; 20 (Computer Vision &rarr; 3D/Spatial)</p>
+                </div>
+                <div class="fork-path" style="border-left: 3px solid #38a169;">
+                    <h4 style="color: #6ee7b7;">Pod B: Platform & Data</h4>
+                    <p style="color: var(--text-dim);">Steps 22 &rarr; 24 (Time Series &rarr; Knowledge Graphs)</p>
+                </div>
+                <div class="fork-path" style="border-left: 3px solid #9f7aea;">
+                    <h4 style="color: #c4b5fd;">Pod C: Intelligence & Autonomy</h4>
+                    <p style="color: var(--text-dim);">Steps 21 &rarr; 23 (NLP/LLMs &rarr; RL/Simulation)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">19</div>
+                <div class="step-content">
+                    <h3>Computer Vision</h3>
+                    <p>
+                        Start with image classification (apply CNNs from Step 15), then object detection
+                        (YOLO, bounding boxes, IoU, NMS), then segmentation. Move to multi-view geometry:
+                        camera calibration, stereo vision, depth estimation, structure from motion.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Object Detection (YOLO)</span>
+                        <span class="topic-pill key">Segmentation</span>
+                        <span class="topic-pill key">Camera Calibration</span>
+                        <span class="topic-pill key">Multi-View Geometry</span>
+                        <span class="topic-pill">Depth Estimation</span>
+                        <span class="topic-pill">Structure from Motion</span>
+                        <span class="topic-pill">Vision Transformers</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: CNNs (Step 15)</span>
+                        <span class="meta-tag tag-project">Used in: spatial-asset-detection Phases 1-3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">20</div>
+                <div class="step-content">
+                    <h3>3D & Spatial Computing</h3>
+                    <p>
+                        Point clouds (Open3D), 3D registration (ICP), coordinate transforms, mesh processing.
+                        Then scene representations: USD/OpenUSD, scene graphs. Advanced: NeRF, Gaussian Splatting, SLAM.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Point Clouds (Open3D)</span>
+                        <span class="topic-pill key">3D Registration (ICP)</span>
+                        <span class="topic-pill key">USD / OpenUSD</span>
+                        <span class="topic-pill">Meshes & Voxels</span>
+                        <span class="topic-pill">NeRF</span>
+                        <span class="topic-pill">Gaussian Splatting</span>
+                        <span class="topic-pill">IFC / BIM</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Computer Vision (Step 19), Linear Algebra (deeply)</span>
+                        <span class="meta-tag tag-project">Used in: spatial-asset-detection Phases 3-4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">21</div>
+                <div class="step-content">
+                    <h3>NLP & Large Language Models</h3>
+                    <p>
+                        Start with tokenization and embeddings. Understand BERT (encoder) vs GPT (decoder).
+                        Learn fine-tuning with LoRA/QLoRA. Then applied LLM engineering: prompt engineering,
+                        RAG, function calling, and multi-agent systems.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Tokenization & Embeddings</span>
+                        <span class="topic-pill key">BERT / GPT</span>
+                        <span class="topic-pill key">Fine-Tuning (LoRA)</span>
+                        <span class="topic-pill key">RAG</span>
+                        <span class="topic-pill key">Function Calling / Tool Use</span>
+                        <span class="topic-pill key">Multi-Agent Systems</span>
+                        <span class="topic-pill">LangChain</span>
+                        <span class="topic-pill">Vector Databases</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Transformers (Step 17)</span>
+                        <span class="meta-tag tag-project">Used in: eyark.ai, seyark.ai agent systems</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">22</div>
+                <div class="step-content">
+                    <h3>Time Series & Forecasting</h3>
+                    <p>
+                        Start with classical methods (ARIMA, stationarity, autocorrelation).
+                        Then ML approaches (LightGBM with lag features). Then DL approaches
+                        (LSTM, Temporal CNNs, Transformers for time series). Learn anomaly detection
+                        and predictive maintenance.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">ARIMA</span>
+                        <span class="topic-pill key">LightGBM for time series</span>
+                        <span class="topic-pill key">Anomaly Detection</span>
+                        <span class="topic-pill">LSTM for sequences</span>
+                        <span class="topic-pill">Feature engineering (lag, rolling)</span>
+                        <span class="topic-pill">Predictive Maintenance</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Classical ML (Step 11), RNNs (Step 16)</span>
+                        <span class="meta-tag tag-project">Used in: DSM Deviation Forecaster, IoT pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">23</div>
+                <div class="step-content">
+                    <h3>Reinforcement Learning & Simulation</h3>
+                    <p>
+                        Start with the fundamentals: agent/environment loop, MDP, Q-Learning.
+                        Then Deep RL: policy gradient, PPO, actor-critic. Then multi-agent RL.
+                        Learn SimPy for discrete event simulation, and how Digital Twins serve as
+                        simulation environments for RL agents.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">MDP</span>
+                        <span class="topic-pill key">Q-Learning</span>
+                        <span class="topic-pill key">Policy Gradient</span>
+                        <span class="topic-pill key">PPO</span>
+                        <span class="topic-pill key">Multi-Agent RL (MARL)</span>
+                        <span class="topic-pill key">SimPy</span>
+                        <span class="topic-pill">World Models</span>
+                        <span class="topic-pill">GNN for state encoding</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: DL Core (Steps 12-14), Optimization (deeply)</span>
+                        <span class="meta-tag tag-project">Used in: Manufacturing Digital Twin, autonomous control</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">24</div>
+                <div class="step-content">
+                    <h3>Knowledge Graphs & GNNs</h3>
+                    <p>
+                        Learn graph theory basics, then Neo4j and Cypher queries. Understand ontology design
+                        (how to model relationships between entities). Then Graph Neural Networks:
+                        message passing, GCN, GAT. Learn PyTorch Geometric.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Graph Theory</span>
+                        <span class="topic-pill key">Neo4j / Cypher</span>
+                        <span class="topic-pill key">Ontology Design</span>
+                        <span class="topic-pill key">GCN</span>
+                        <span class="topic-pill">Message Passing</span>
+                        <span class="topic-pill">PyTorch Geometric</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: DL Core (Steps 12-14)</span>
+                        <span class="meta-tag tag-project">Used in: Organizational Knowledge Graph, state encoding for RL</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="phase-connector p6">
+        <div class="connector-line"></div>
+        <div class="connector-text">You're now a domain specialist. Final step: production systems.</div>
+        <div class="connector-line"></div>
+    </div>
+
+    <!-- ===== PHASE 7 ===== -->
+    <div class="phase p7">
+        <div class="phase-header">
+            <div class="phase-badge">Phase 7</div>
+            <div class="phase-info">
+                <h2>Production ML Systems</h2>
+                <div class="phase-subtitle">Learn progressively as you start deploying models. No need to front-load this.</div>
+            </div>
+        </div>
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">25</div>
+                <div class="step-content">
+                    <h3>MLOps & Deployment</h3>
+                    <p>
+                        Experiment tracking (MLflow, W&B), model serialization (ONNX, TorchScript),
+                        model serving (FastAPI, BentoML, Triton), containerization (Docker),
+                        orchestration (Kubernetes), CI/CD for ML, model monitoring and drift detection.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">MLflow</span>
+                        <span class="topic-pill key">Docker</span>
+                        <span class="topic-pill key">Model Serving</span>
+                        <span class="topic-pill">ONNX</span>
+                        <span class="topic-pill">Kubernetes</span>
+                        <span class="topic-pill">AWS / GCP</span>
+                        <span class="topic-pill">Model Monitoring</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: experience training and evaluating models</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">26</div>
+                <div class="step-content">
+                    <h3>Data Engineering for ML</h3>
+                    <p>
+                        Streaming data (Kafka, MQTT, WebSocket), feature stores, data versioning (DVC),
+                        and building data pipelines that feed models in real time. Learn as your models
+                        move from batch to real-time inference.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Kafka</span>
+                        <span class="topic-pill">MQTT</span>
+                        <span class="topic-pill">WebSocket</span>
+                        <span class="topic-pill">Feature Stores</span>
+                        <span class="topic-pill">DVC</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-project">Used in: Real-Time Data & IoT pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <p style="margin-bottom: 0.5rem;"><a class="nav-link" href="index.html">&larr; Back to the full Learning Map (expandable topic details)</a></p>
+        Human Managed &mdash; Intelligence Team Learning Path &mdash; February 2026
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Learning Map — Human Managed Intelligence Team</title>
+    <style>
+        :root {
+            --math: #6366f1;
+            --math-light: #e0e7ff;
+            --code: #0891b2;
+            --code-light: #cffafe;
+            --ml: #059669;
+            --ml-light: #d1fae5;
+            --dl: #d97706;
+            --dl-light: #fef3c7;
+            --arch: #dc2626;
+            --arch-light: #fee2e2;
+            --cv: #2563eb;
+            --cv-light: #dbeafe;
+            --nlp: #7c3aed;
+            --nlp-light: #ede9fe;
+            --ts: #0d9488;
+            --ts-light: #ccfbf1;
+            --rl: #e11d48;
+            --rl-light: #ffe4e6;
+            --graph: #ea580c;
+            --graph-light: #fff7ed;
+            --ops: #4b5563;
+            --ops-light: #f3f4f6;
+            --twin: #1e3a5f;
+            --twin-light: #e8f0fe;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #334155;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+            --border: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e1b4b 100%);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .page-header .subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .page-header .reading-guide {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .guide-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+        .guide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Layer sections */
+        .layer {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .layer-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .layer-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .layer-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .layer-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-left: auto;
+            text-align: right;
+            max-width: 400px;
+        }
+
+        /* Node grid */
+        .node-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .node {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .node:hover {
+            border-color: var(--text-dim);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .node.expanded {
+            border-color: var(--text-dim);
+        }
+
+        .node-header {
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .node-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .node-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .node-toggle {
+            margin-left: auto;
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .node.expanded .node-toggle {
+            transform: rotate(90deg);
+        }
+
+        .node-body {
+            display: none;
+            padding: 0 1.25rem 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+        .node.expanded .node-body {
+            display: block;
+        }
+
+        .topic-group {
+            margin-top: 0.75rem;
+        }
+        .topic-group-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+        .topic {
+            font-size: 0.78rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .topic.key {
+            font-weight: 700;
+            border-width: 2px;
+        }
+        .why-learn {
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            padding: 0.6rem 0.8rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border-left: 3px solid;
+        }
+        .prereqs {
+            margin-top: 0.6rem;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+        .prereqs span {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Flow arrows between layers */
+        .flow-arrow {
+            text-align: center;
+            padding: 0.75rem 0;
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            letter-spacing: 0.5rem;
+        }
+
+        /* Color themes per domain */
+        .theme-math .node-icon { background: var(--math-light); color: var(--math); }
+        .theme-math .topic { background: var(--math-light); color: var(--math); }
+        .theme-math .layer-number { background: var(--math-light); color: var(--math); }
+        .theme-math .why-learn { border-color: var(--math); }
+
+        .theme-code .node-icon { background: var(--code-light); color: var(--code); }
+        .theme-code .topic { background: var(--code-light); color: var(--code); }
+        .theme-code .layer-number { background: var(--code-light); color: var(--code); }
+        .theme-code .why-learn { border-color: var(--code); }
+
+        .theme-ml .node-icon { background: var(--ml-light); color: var(--ml); }
+        .theme-ml .topic { background: var(--ml-light); color: var(--ml); }
+        .theme-ml .layer-number { background: var(--ml-light); color: var(--ml); }
+        .theme-ml .why-learn { border-color: var(--ml); }
+
+        .theme-dl .node-icon { background: var(--dl-light); color: var(--dl); }
+        .theme-dl .topic { background: var(--dl-light); color: var(--dl); }
+        .theme-dl .layer-number { background: var(--dl-light); color: var(--dl); }
+        .theme-dl .why-learn { border-color: var(--dl); }
+
+        .theme-arch .node-icon { background: var(--arch-light); color: var(--arch); }
+        .theme-arch .topic { background: var(--arch-light); color: var(--arch); }
+        .theme-arch .layer-number { background: var(--arch-light); color: var(--arch); }
+        .theme-arch .why-learn { border-color: var(--arch); }
+
+        .theme-cv .node-icon { background: var(--cv-light); color: var(--cv); }
+        .theme-cv .topic { background: var(--cv-light); color: var(--cv); }
+        .theme-cv .layer-number { background: var(--cv-light); color: var(--cv); }
+        .theme-cv .why-learn { border-color: var(--cv); }
+
+        .theme-nlp .node-icon { background: var(--nlp-light); color: var(--nlp); }
+        .theme-nlp .topic { background: var(--nlp-light); color: var(--nlp); }
+        .theme-nlp .layer-number { background: var(--nlp-light); color: var(--nlp); }
+        .theme-nlp .why-learn { border-color: var(--nlp); }
+
+        .theme-ts .node-icon { background: var(--ts-light); color: var(--ts); }
+        .theme-ts .topic { background: var(--ts-light); color: var(--ts); }
+        .theme-ts .layer-number { background: var(--ts-light); color: var(--ts); }
+        .theme-ts .why-learn { border-color: var(--ts); }
+
+        .theme-rl .node-icon { background: var(--rl-light); color: var(--rl); }
+        .theme-rl .topic { background: var(--rl-light); color: var(--rl); }
+        .theme-rl .layer-number { background: var(--rl-light); color: var(--rl); }
+        .theme-rl .why-learn { border-color: var(--rl); }
+
+        .theme-graph .node-icon { background: var(--graph-light); color: var(--graph); }
+        .theme-graph .topic { background: var(--graph-light); color: var(--graph); }
+        .theme-graph .layer-number { background: var(--graph-light); color: var(--graph); }
+        .theme-graph .why-learn { border-color: var(--graph); }
+
+        .theme-ops .node-icon { background: var(--ops-light); color: var(--ops); }
+        .theme-ops .topic { background: var(--ops-light); color: var(--ops); }
+        .theme-ops .layer-number { background: var(--ops-light); color: var(--ops); }
+        .theme-ops .why-learn { border-color: var(--ops); }
+
+        .theme-twin .node-icon { background: var(--twin-light); color: var(--twin); }
+        .theme-twin .topic { background: var(--twin-light); color: var(--twin); }
+        .theme-twin .layer-number { background: var(--twin-light); color: var(--twin); }
+        .theme-twin .why-learn { border-color: var(--twin); }
+
+        /* Pipeline diagram */
+        .pipeline {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+        .pipeline h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+        .pipeline-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+            min-width: fit-content;
+        }
+        .pipeline-stage {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .pipeline-arrow {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Expand all / collapse all */
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .controls button {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        .controls button:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: var(--text-dim);
+            padding: 2rem;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .node-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 1.75rem; }
+            .layer-header { flex-wrap: wrap; }
+            .layer-desc { margin-left: 0; text-align: left; margin-top: 0.5rem; }
+            .pipeline-flow { flex-direction: column; }
+            .pipeline-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <h1>AI / ML Learning Map</h1>
+    <div class="subtitle">
+        Everything you need to learn, from first principles to the systems we build.
+        Each layer builds on the one below it. Click any node to expand.
+    </div>
+    <div class="reading-guide">
+        <div class="guide-item"><div class="guide-dot" style="background: var(--math);"></div> Mathematics</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--code);"></div> Programming</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--ml);"></div> Classical ML</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--dl);"></div> Deep Learning</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--arch);"></div> Architectures</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--cv);"></div> Computer Vision</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--nlp);"></div> NLP & LLMs</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--ts);"></div> Time Series</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--rl);"></div> RL & Simulation</div>
+        <div class="guide-item"><div class="guide-dot" style="background: var(--graph);"></div> Graphs</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="controls">
+        <button onclick="expandAll()">Expand All</button>
+        <button onclick="collapseAll()">Collapse All</button>
+    </div>
+
+    <!-- ==================== LAYER 0: MATHEMATICS ==================== -->
+    <div class="layer theme-math">
+        <div class="layer-header">
+            <div class="layer-number">0</div>
+            <div class="layer-title">Mathematical Foundations</div>
+            <div class="layer-desc">The language that every ML algorithm is written in. No shortcuts here.</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1D465;</div>
+                    <div class="node-name">Linear Algebra</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Start here</div>
+                        <div class="topics">
+                            <span class="topic key">Scalars</span>
+                            <span class="topic key">Vectors</span>
+                            <span class="topic key">Matrices</span>
+                            <span class="topic key">Tensors</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Operations</div>
+                        <div class="topics">
+                            <span class="topic">Dot Product</span>
+                            <span class="topic">Matrix Multiplication</span>
+                            <span class="topic">Transpose</span>
+                            <span class="topic">Inverse</span>
+                            <span class="topic">Determinant</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Key concepts</div>
+                        <div class="topics">
+                            <span class="topic">Eigenvalues & Eigenvectors</span>
+                            <span class="topic">Vector Spaces</span>
+                            <span class="topic">Linear Transformations</span>
+                            <span class="topic">Norms (L1, L2)</span>
+                            <span class="topic">Orthogonality</span>
+                            <span class="topic">Singular Value Decomposition</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Every data point is a vector. Every model weight is a matrix. Every image is a tensor.
+                        Neural networks are literally chains of matrix multiplications. You cannot understand what a model
+                        is doing without this.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&nabla;</div>
+                    <div class="node-name">Calculus</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Core</div>
+                        <div class="topics">
+                            <span class="topic key">Derivatives</span>
+                            <span class="topic key">Gradients</span>
+                            <span class="topic key">Chain Rule</span>
+                            <span class="topic key">Partial Derivatives</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Applied to ML</div>
+                        <div class="topics">
+                            <span class="topic">Jacobian Matrix</span>
+                            <span class="topic">Hessian Matrix</span>
+                            <span class="topic">Computational Graphs</span>
+                            <span class="topic">Automatic Differentiation</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Backpropagation = chain rule applied to a computational graph.
+                        Gradient descent = using derivatives to find the minimum of a loss function.
+                        This is how every neural network learns.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">P</div>
+                    <div class="node-name">Probability & Statistics</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Probability</div>
+                        <div class="topics">
+                            <span class="topic key">Bayes' Theorem</span>
+                            <span class="topic">Conditional Probability</span>
+                            <span class="topic">Probability Distributions</span>
+                            <span class="topic">Gaussian / Normal</span>
+                            <span class="topic">Bernoulli / Binomial</span>
+                            <span class="topic">Joint & Marginal Distributions</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Statistics</div>
+                        <div class="topics">
+                            <span class="topic key">Mean, Variance, Std Dev</span>
+                            <span class="topic">Expectation</span>
+                            <span class="topic">Maximum Likelihood Estimation</span>
+                            <span class="topic">Hypothesis Testing</span>
+                            <span class="topic">Correlation vs Causation</span>
+                            <span class="topic">Central Limit Theorem</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> ML models output probabilities. Classification = "what's the probability this is a cat?"
+                        Anomaly detection = "how unlikely is this data point?" Bayesian thinking is the foundation of
+                        how models reason under uncertainty.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&darr;</div>
+                    <div class="node-name">Optimization</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Core</div>
+                        <div class="topics">
+                            <span class="topic key">Gradient Descent</span>
+                            <span class="topic key">Learning Rate</span>
+                            <span class="topic key">Loss Functions</span>
+                            <span class="topic">Convex vs Non-Convex</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Variants</div>
+                        <div class="topics">
+                            <span class="topic">Stochastic Gradient Descent (SGD)</span>
+                            <span class="topic">Mini-batch GD</span>
+                            <span class="topic">Momentum</span>
+                            <span class="topic">Adam Optimizer</span>
+                            <span class="topic">Learning Rate Scheduling</span>
+                            <span class="topic">Local Minima & Saddle Points</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Training a model = finding the parameters that minimize a loss function.
+                        Optimization is <em>how</em> that search happens. Every model you train uses gradient descent
+                        or a variant of it.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 1: PROGRAMMING & DATA ==================== -->
+    <div class="layer theme-code">
+        <div class="layer-header">
+            <div class="layer-number">1</div>
+            <div class="layer-title">Programming & Data</div>
+            <div class="layer-desc">The tools you use to implement everything above and below</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&gt;_</div>
+                    <div class="node-name">Python for ML</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Language</div>
+                        <div class="topics">
+                            <span class="topic key">Python 3</span>
+                            <span class="topic">List Comprehensions</span>
+                            <span class="topic">Generators</span>
+                            <span class="topic">Classes & OOP</span>
+                            <span class="topic">Type Hints</span>
+                            <span class="topic">Virtual Environments</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Ecosystem</div>
+                        <div class="topics">
+                            <span class="topic">Jupyter Notebooks</span>
+                            <span class="topic">pip / conda</span>
+                            <span class="topic">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">np</div>
+                    <div class="node-name">NumPy, Pandas, Matplotlib</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">NumPy (numerical computing)</div>
+                        <div class="topics">
+                            <span class="topic key">ndarray</span>
+                            <span class="topic">Broadcasting</span>
+                            <span class="topic">Vectorization</span>
+                            <span class="topic">Reshaping</span>
+                            <span class="topic">Linear Algebra ops</span>
+                            <span class="topic">Random Sampling</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Pandas (tabular data)</div>
+                        <div class="topics">
+                            <span class="topic key">DataFrames</span>
+                            <span class="topic">Indexing & Selection</span>
+                            <span class="topic">GroupBy & Aggregation</span>
+                            <span class="topic">Merging & Joining</span>
+                            <span class="topic">Missing Data Handling</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Visualization</div>
+                        <div class="topics">
+                            <span class="topic">Matplotlib</span>
+                            <span class="topic">Seaborn</span>
+                            <span class="topic">Plotly</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> NumPy arrays <em>are</em> tensors. Before you use PyTorch, you need to think in arrays.
+                        Pandas is how you load, clean, and explore real-world data before it ever touches a model.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&laquo;&raquo;</div>
+                    <div class="node-name">Data Preprocessing</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Techniques</div>
+                        <div class="topics">
+                            <span class="topic key">Feature Scaling (Normalization, Standardization)</span>
+                            <span class="topic">One-Hot Encoding</span>
+                            <span class="topic">Label Encoding</span>
+                            <span class="topic">Handling Missing Values</span>
+                            <span class="topic">Outlier Detection</span>
+                            <span class="topic">Feature Engineering</span>
+                            <span class="topic">Train/Test Splitting</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Real data is messy. Models expect clean numerical inputs. This step determines
+                        whether your model sees signal or noise. "Garbage in, garbage out" is the most true statement in ML.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 2: CLASSICAL ML ==================== -->
+    <div class="layer theme-ml">
+        <div class="layer-header">
+            <div class="layer-number">2</div>
+            <div class="layer-title">Classical Machine Learning</div>
+            <div class="layer-desc">Algorithms that don't need neural networks. Still used everywhere, including in our pipeline.</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">SL</div>
+                    <div class="node-name">Supervised Learning</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Regression (predict a number)</div>
+                        <div class="topics">
+                            <span class="topic key">Linear Regression</span>
+                            <span class="topic">Polynomial Regression</span>
+                            <span class="topic">Ridge & Lasso (L2/L1)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Classification (predict a category)</div>
+                        <div class="topics">
+                            <span class="topic key">Logistic Regression</span>
+                            <span class="topic key">Decision Trees</span>
+                            <span class="topic key">Random Forests</span>
+                            <span class="topic">Support Vector Machines (SVM)</span>
+                            <span class="topic">k-Nearest Neighbors (k-NN)</span>
+                            <span class="topic">Naive Bayes</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Boosting (our forecasting models use this)</div>
+                        <div class="topics">
+                            <span class="topic key">Gradient Boosting</span>
+                            <span class="topic key">XGBoost</span>
+                            <span class="topic key">LightGBM</span>
+                            <span class="topic">CatBoost</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Our DSM Deviation Forecaster uses LightGBM for energy grid prediction.
+                        These models are fast, interpretable, and often outperform neural networks on tabular data.
+                        Start here before going to deep learning.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">UL</div>
+                    <div class="node-name">Unsupervised Learning</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Clustering</div>
+                        <div class="topics">
+                            <span class="topic key">K-Means</span>
+                            <span class="topic">DBSCAN</span>
+                            <span class="topic">Hierarchical Clustering</span>
+                            <span class="topic">Gaussian Mixture Models</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Dimensionality Reduction</div>
+                        <div class="topics">
+                            <span class="topic key">PCA</span>
+                            <span class="topic">t-SNE</span>
+                            <span class="topic">UMAP</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Anomaly Detection</div>
+                        <div class="topics">
+                            <span class="topic key">Isolation Forest</span>
+                            <span class="topic">One-Class SVM</span>
+                            <span class="topic">Autoencoders (see DL)</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Anomaly detection feeds our predictive analytics pipeline. Clustering groups
+                        similar sensor readings. PCA compresses high-dimensional data before visualization. No labels needed.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&check;</div>
+                    <div class="node-name">Model Evaluation</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Methodology</div>
+                        <div class="topics">
+                            <span class="topic key">Train / Validation / Test Split</span>
+                            <span class="topic key">Cross-Validation (k-fold)</span>
+                            <span class="topic key">Bias-Variance Tradeoff</span>
+                            <span class="topic">Overfitting vs Underfitting</span>
+                            <span class="topic">Hyperparameter Tuning</span>
+                            <span class="topic">Grid Search / Random Search</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Metrics</div>
+                        <div class="topics">
+                            <span class="topic key">Accuracy</span>
+                            <span class="topic key">Precision & Recall</span>
+                            <span class="topic key">F1 Score</span>
+                            <span class="topic">AUC-ROC</span>
+                            <span class="topic">Confusion Matrix</span>
+                            <span class="topic">MSE / RMSE / MAE</span>
+                            <span class="topic">R-squared</span>
+                            <span class="topic">mAP (for object detection)</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> A model is useless if you can't measure whether it works. "My model is 95% accurate"
+                        means nothing without understanding class imbalance, precision/recall tradeoffs, and proper validation.
+                        This is non-negotiable knowledge.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 3: DEEP LEARNING ==================== -->
+    <div class="layer theme-dl">
+        <div class="layer-header">
+            <div class="layer-number">3</div>
+            <div class="layer-title">Deep Learning Fundamentals</div>
+            <div class="layer-desc">Neural networks: the core of everything modern in AI. This is where it gets powerful.</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&oplus;</div>
+                    <div class="node-name">Neural Network Basics</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Building blocks</div>
+                        <div class="topics">
+                            <span class="topic key">Perceptron</span>
+                            <span class="topic key">Multi-Layer Perceptron (MLP)</span>
+                            <span class="topic key">Activation Functions</span>
+                            <span class="topic">ReLU</span>
+                            <span class="topic">Sigmoid</span>
+                            <span class="topic">Tanh</span>
+                            <span class="topic">Softmax</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">How they learn</div>
+                        <div class="topics">
+                            <span class="topic key">Forward Pass</span>
+                            <span class="topic key">Backpropagation</span>
+                            <span class="topic key">Loss Functions (MSE, Cross-Entropy)</span>
+                            <span class="topic">Weight Initialization</span>
+                            <span class="topic">Vanishing / Exploding Gradients</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Optimizers</div>
+                        <div class="topics">
+                            <span class="topic key">SGD</span>
+                            <span class="topic key">Adam</span>
+                            <span class="topic">AdaGrad</span>
+                            <span class="topic">RMSProp</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> This is the "hello world" of deep learning. A neural network is layers of
+                        matrix multiplications + activation functions, trained via backpropagation. Every architecture
+                        you'll learn next (CNN, RNN, Transformer) is built on this.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&sim;</div>
+                    <div class="node-name">Training Techniques</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Regularization (prevent overfitting)</div>
+                        <div class="topics">
+                            <span class="topic key">Dropout</span>
+                            <span class="topic key">Batch Normalization</span>
+                            <span class="topic">L1 / L2 Regularization</span>
+                            <span class="topic">Early Stopping</span>
+                            <span class="topic key">Data Augmentation</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Efficiency</div>
+                        <div class="topics">
+                            <span class="topic key">Transfer Learning</span>
+                            <span class="topic key">Fine-Tuning</span>
+                            <span class="topic">Pre-trained Models</span>
+                            <span class="topic">Learning Rate Scheduling</span>
+                            <span class="topic">Mixed Precision Training</span>
+                            <span class="topic">Gradient Accumulation</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Raw neural networks overfit easily. These techniques are what make them work in practice.
+                        Transfer learning is especially critical &mdash; we never train from scratch; we fine-tune pre-trained
+                        models (YOLO, BERT, etc.) on our data.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1F525;</div>
+                    <div class="node-name">PyTorch</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Core concepts</div>
+                        <div class="topics">
+                            <span class="topic key">Tensors</span>
+                            <span class="topic key">Autograd (automatic differentiation)</span>
+                            <span class="topic key">nn.Module</span>
+                            <span class="topic">DataLoader & Dataset</span>
+                            <span class="topic">GPU / CUDA</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Training loop</div>
+                        <div class="topics">
+                            <span class="topic">Forward pass</span>
+                            <span class="topic">Loss computation</span>
+                            <span class="topic">loss.backward()</span>
+                            <span class="topic">optimizer.step()</span>
+                            <span class="topic">optimizer.zero_grad()</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Ecosystem</div>
+                        <div class="topics">
+                            <span class="topic">torchvision</span>
+                            <span class="topic">Hugging Face</span>
+                            <span class="topic">Lightning</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> PyTorch is the framework we use. YOLO (our detection model), RL policies,
+                        and LLM fine-tuning all run on PyTorch. Learn to think in tensors and autograd.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 4: ARCHITECTURES ==================== -->
+    <div class="layer theme-arch">
+        <div class="layer-header">
+            <div class="layer-number">4</div>
+            <div class="layer-title">Architecture Deep Dives</div>
+            <div class="layer-desc">The four families of neural network architectures. Each unlocks a domain.</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">CNN</div>
+                    <div class="node-name">Convolutional Neural Networks</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">How they work</div>
+                        <div class="topics">
+                            <span class="topic key">Convolution Operation</span>
+                            <span class="topic key">Kernels / Filters</span>
+                            <span class="topic key">Feature Maps</span>
+                            <span class="topic">Stride & Padding</span>
+                            <span class="topic key">Pooling (Max, Average)</span>
+                            <span class="topic">Receptive Field</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Famous architectures</div>
+                        <div class="topics">
+                            <span class="topic">LeNet</span>
+                            <span class="topic">AlexNet</span>
+                            <span class="topic">VGG</span>
+                            <span class="topic key">ResNet (skip connections)</span>
+                            <span class="topic">EfficientNet</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> CNNs are the backbone of computer vision. YOLO (which we use for asset detection)
+                        is built on convolutional layers. Understanding how a CNN extracts features from images
+                        is essential to understanding our detection pipeline.
+                    </div>
+                    <div class="prereqs">Unlocks &rarr; <span>Computer Vision, Object Detection, 3D from images</span></div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">RNN</div>
+                    <div class="node-name">Recurrent Neural Networks</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Core ideas</div>
+                        <div class="topics">
+                            <span class="topic key">Sequential / Temporal Data</span>
+                            <span class="topic key">Hidden State</span>
+                            <span class="topic">Vanishing Gradient Problem</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Variants</div>
+                        <div class="topics">
+                            <span class="topic key">LSTM (Long Short-Term Memory)</span>
+                            <span class="topic key">GRU (Gated Recurrent Unit)</span>
+                            <span class="topic">Bidirectional RNNs</span>
+                            <span class="topic">Seq2Seq</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> RNNs process sequences &mdash; time series data from sensors, text, log events.
+                        Understanding why LSTMs solved the vanishing gradient problem helps you appreciate why
+                        Transformers then replaced them. Historical context matters.
+                    </div>
+                    <div class="prereqs">Unlocks &rarr; <span>Time Series, early NLP, Sequence Modeling</span></div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">T</div>
+                    <div class="node-name">Transformers</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">The mechanism</div>
+                        <div class="topics">
+                            <span class="topic key">Self-Attention</span>
+                            <span class="topic key">Multi-Head Attention</span>
+                            <span class="topic key">Query, Key, Value (Q, K, V)</span>
+                            <span class="topic key">Positional Encoding</span>
+                            <span class="topic">Scaled Dot-Product Attention</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Architecture</div>
+                        <div class="topics">
+                            <span class="topic key">Encoder (BERT-style)</span>
+                            <span class="topic key">Decoder (GPT-style)</span>
+                            <span class="topic">Encoder-Decoder (T5-style)</span>
+                            <span class="topic">Layer Normalization</span>
+                            <span class="topic">Residual Connections</span>
+                            <span class="topic">Feed-Forward Layers</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> The single most important architecture in modern AI. GPT, Claude, BERT, Vision
+                        Transformers, DALL-E &mdash; all Transformers. Our LLM agents (eyark.ai, seyark.ai) are built
+                        on Transformer models. Understanding attention is understanding modern AI.
+                    </div>
+                    <div class="prereqs">Unlocks &rarr; <span>LLMs, Vision Transformers, Multi-modal AI, Agent systems</span></div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">G</div>
+                    <div class="node-name">Generative Models</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Architectures</div>
+                        <div class="topics">
+                            <span class="topic key">Autoencoders</span>
+                            <span class="topic key">Variational Autoencoders (VAE)</span>
+                            <span class="topic key">GANs (Generator + Discriminator)</span>
+                            <span class="topic">Diffusion Models</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Concepts</div>
+                        <div class="topics">
+                            <span class="topic">Latent Space</span>
+                            <span class="topic">Reconstruction Loss</span>
+                            <span class="topic">KL Divergence</span>
+                            <span class="topic">Adversarial Training</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Autoencoders are used for anomaly detection (reconstruct normal, flag abnormal).
+                        Understanding generative models helps you grasp how LLMs generate text and how
+                        NeRFs reconstruct 3D scenes from 2D images.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 5: SPECIALIZATIONS ==================== -->
+    <div class="layer">
+        <div class="layer-header">
+            <div class="layer-number" style="background: linear-gradient(135deg, var(--cv), var(--nlp)); color: white;">5</div>
+            <div class="layer-title">Specialized Domains</div>
+            <div class="layer-desc">These are the domains we work in. Each maps directly to our Digital Twin pipeline.</div>
+        </div>
+
+        <!-- Pipeline visualization -->
+        <div class="pipeline">
+            <h3>Our Digital Twin Pipeline &mdash; where each domain fits</h3>
+            <div class="pipeline-flow">
+                <div class="pipeline-stage" style="background: var(--cv-light); color: var(--cv);">Cameras & Sensors</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--cv-light); color: var(--cv);">Computer Vision</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--cv-light); color: var(--cv);">3D Reconstruction</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--graph-light); color: var(--graph);">Knowledge Graph</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--ts-light); color: var(--ts);">Live State + IoT</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--ts-light); color: var(--ts);">Prediction</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--nlp-light); color: var(--nlp);">LLM Agents</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--rl-light); color: var(--rl);">Simulation & RL</div>
+                <div class="pipeline-arrow">&rarr;</div>
+                <div class="pipeline-stage" style="background: var(--rl-light); color: var(--rl);">Autonomous Control</div>
+            </div>
+        </div>
+
+        <div class="node-grid">
+
+            <!-- Computer Vision -->
+            <div class="node theme-cv" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1F441;</div>
+                    <div class="node-name">Computer Vision</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Image-level tasks</div>
+                        <div class="topics">
+                            <span class="topic key">Image Classification</span>
+                            <span class="topic">Image Preprocessing (resize, crop, normalize)</span>
+                            <span class="topic">OpenCV</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Detection & Segmentation (our core)</div>
+                        <div class="topics">
+                            <span class="topic key">Object Detection</span>
+                            <span class="topic key">YOLO (v5, v8, v11)</span>
+                            <span class="topic">SSD</span>
+                            <span class="topic">Faster R-CNN</span>
+                            <span class="topic key">Bounding Boxes & IoU</span>
+                            <span class="topic key">Non-Max Suppression</span>
+                            <span class="topic key">Semantic Segmentation</span>
+                            <span class="topic key">Instance Segmentation</span>
+                            <span class="topic">Panoptic Segmentation</span>
+                            <span class="topic">mAP (mean Average Precision)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Multi-view & 3D from vision</div>
+                        <div class="topics">
+                            <span class="topic key">Camera Calibration</span>
+                            <span class="topic key">Multi-View Geometry</span>
+                            <span class="topic key">Stereo Vision</span>
+                            <span class="topic key">Depth Estimation</span>
+                            <span class="topic">Epipolar Geometry</span>
+                            <span class="topic">Homography</span>
+                            <span class="topic">Pose Estimation</span>
+                            <span class="topic key">Structure from Motion (SfM)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Advanced (our roadmap)</div>
+                        <div class="topics">
+                            <span class="topic">Vision Transformers (ViT)</span>
+                            <span class="topic">CLIP (vision-language)</span>
+                            <span class="topic">SAM (Segment Anything)</span>
+                            <span class="topic">Video Understanding</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> spatial-asset-detection Phase 1-2 uses YOLOv8 for automatic asset detection
+                        from camera feeds. Phase 3 uses multi-view geometry to triangulate detections into 3D coordinates.
+                        This is the "eyes" of our Digital Twin.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D & Spatial -->
+            <div class="node theme-cv" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x25F0;</div>
+                    <div class="node-name">3D & Spatial Computing</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">3D Representations</div>
+                        <div class="topics">
+                            <span class="topic key">Point Clouds</span>
+                            <span class="topic key">Meshes</span>
+                            <span class="topic">Voxels</span>
+                            <span class="topic key">Scene Graphs</span>
+                            <span class="topic key">USD / OpenUSD</span>
+                            <span class="topic">IFC / BIM</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">3D Processing</div>
+                        <div class="topics">
+                            <span class="topic key">Open3D</span>
+                            <span class="topic key">3D Registration (ICP)</span>
+                            <span class="topic">Coordinate Transforms</span>
+                            <span class="topic key">3D Reconstruction</span>
+                            <span class="topic">SLAM</span>
+                            <span class="topic">LiDAR Processing</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Neural 3D (cutting edge)</div>
+                        <div class="topics">
+                            <span class="topic key">NeRF (Neural Radiance Fields)</span>
+                            <span class="topic key">3D Gaussian Splatting</span>
+                            <span class="topic">Differentiable Rendering</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> spatial-asset-detection Phase 3 fuses 2D detections into 3D using Open3D
+                        and triangulation. Phase 4 exports to USD for the Digital Twin. This is the "skeleton" that gives
+                        our twin its spatial understanding.
+                    </div>
+                </div>
+            </div>
+
+            <!-- NLP & LLMs -->
+            <div class="node theme-nlp" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1F4AC;</div>
+                    <div class="node-name">NLP & Large Language Models</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">NLP Foundations</div>
+                        <div class="topics">
+                            <span class="topic key">Tokenization</span>
+                            <span class="topic key">Word Embeddings (Word2Vec, GloVe)</span>
+                            <span class="topic">Bag of Words / TF-IDF</span>
+                            <span class="topic">Named Entity Recognition</span>
+                            <span class="topic">Sentiment Analysis</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Large Language Models</div>
+                        <div class="topics">
+                            <span class="topic key">BERT (encoder, understanding)</span>
+                            <span class="topic key">GPT (decoder, generation)</span>
+                            <span class="topic">T5 (encoder-decoder)</span>
+                            <span class="topic key">Pre-training (next token prediction)</span>
+                            <span class="topic key">Fine-tuning</span>
+                            <span class="topic key">LoRA / QLoRA / PEFT</span>
+                            <span class="topic">Instruction Tuning</span>
+                            <span class="topic">RLHF</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Applied LLM Engineering</div>
+                        <div class="topics">
+                            <span class="topic key">Prompt Engineering</span>
+                            <span class="topic key">RAG (Retrieval-Augmented Generation)</span>
+                            <span class="topic key">Vector Databases (embeddings)</span>
+                            <span class="topic key">Function Calling / Tool Use</span>
+                            <span class="topic key">Agentic Patterns</span>
+                            <span class="topic key">Multi-Agent Systems</span>
+                            <span class="topic">LangChain / LlamaIndex</span>
+                            <span class="topic">Guardrails & Safety</span>
+                            <span class="topic">Context Window Management</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> eyark.ai (interaction agent) and seyark.ai (reasoning agent) are
+                        our LLM-powered interfaces to the Digital Twin. They use RAG over the knowledge graph,
+                        function calling to query live state, and multi-agent coordination for complex tasks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Series -->
+            <div class="node theme-ts" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1F4C8;</div>
+                    <div class="node-name">Time Series & Forecasting</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Classical methods</div>
+                        <div class="topics">
+                            <span class="topic key">ARIMA / SARIMA</span>
+                            <span class="topic">Exponential Smoothing</span>
+                            <span class="topic">Prophet</span>
+                            <span class="topic">Stationarity & Differencing</span>
+                            <span class="topic">Autocorrelation (ACF/PACF)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">ML for time series</div>
+                        <div class="topics">
+                            <span class="topic key">LightGBM / XGBoost for time series</span>
+                            <span class="topic">Feature Engineering (lag, rolling, seasonal)</span>
+                            <span class="topic key">Anomaly Detection</span>
+                            <span class="topic">Change Point Detection</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">DL for time series</div>
+                        <div class="topics">
+                            <span class="topic">LSTM for sequences</span>
+                            <span class="topic">Temporal Convolutional Networks (TCN)</span>
+                            <span class="topic">Transformers for time series</span>
+                            <span class="topic">Predictive Maintenance</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> DSM Deviation Forecaster uses LightGBM for energy grid prediction.
+                        The Digital Twin's live state layer processes streaming sensor data. Anomaly detection
+                        flags when equipment behavior deviates from expected patterns.
+                    </div>
+                </div>
+            </div>
+
+            <!-- RL & Simulation -->
+            <div class="node theme-rl" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x1F3AF;</div>
+                    <div class="node-name">Reinforcement Learning & Simulation</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Foundations</div>
+                        <div class="topics">
+                            <span class="topic key">Agent, Environment, State, Action, Reward</span>
+                            <span class="topic key">Markov Decision Process (MDP)</span>
+                            <span class="topic">Exploration vs Exploitation</span>
+                            <span class="topic">Discount Factor</span>
+                            <span class="topic key">Q-Learning</span>
+                            <span class="topic">Value Functions</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Deep RL</div>
+                        <div class="topics">
+                            <span class="topic key">Policy Gradient</span>
+                            <span class="topic key">PPO (Proximal Policy Optimization)</span>
+                            <span class="topic">Actor-Critic</span>
+                            <span class="topic key">Multi-Agent RL (MARL)</span>
+                            <span class="topic">Reward Shaping</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Simulation</div>
+                        <div class="topics">
+                            <span class="topic key">Discrete Event Simulation (SimPy)</span>
+                            <span class="topic key">World Models</span>
+                            <span class="topic">Gymnasium / OpenAI Gym</span>
+                            <span class="topic">Digital Twin as Simulator</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> Manufacturing Digital Twin uses PPO + MARL for autonomous control.
+                        SimPy runs discrete event simulations. GNN encodes state. The Digital Twin itself
+                        becomes the simulator for RL agents to learn optimal policies.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knowledge Graphs -->
+            <div class="node theme-graph" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x25CF;</div>
+                    <div class="node-name">Knowledge Graphs & GNNs</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Knowledge Graphs</div>
+                        <div class="topics">
+                            <span class="topic key">Nodes, Edges, Properties</span>
+                            <span class="topic key">Neo4j & Cypher</span>
+                            <span class="topic key">Ontology Design</span>
+                            <span class="topic">RDF / OWL</span>
+                            <span class="topic">GraphQL</span>
+                            <span class="topic">Entity Resolution</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Graph Neural Networks</div>
+                        <div class="topics">
+                            <span class="topic key">Graph Theory Basics</span>
+                            <span class="topic key">Graph Convolutional Networks (GCN)</span>
+                            <span class="topic">Message Passing</span>
+                            <span class="topic">Node / Edge Classification</span>
+                            <span class="topic">Graph Attention Networks (GAT)</span>
+                            <span class="topic">PyTorch Geometric</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Where we use it:</strong> Our organizational knowledge graph (Neo4j) is the semantic layer
+                        of the Digital Twin &mdash; it knows what assets exist, how they relate, and what they mean.
+                        GNNs encode this structure for the RL agent to reason over.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flow-arrow">&darr; &darr; &darr;</div>
+
+    <!-- ==================== LAYER 6: APPLIED ML SYSTEMS ==================== -->
+    <div class="layer theme-ops">
+        <div class="layer-header">
+            <div class="layer-number">6</div>
+            <div class="layer-title">Applied ML Systems</div>
+            <div class="layer-desc">Getting models from a notebook into production. The last mile.</div>
+        </div>
+        <div class="node-grid">
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x2699;</div>
+                    <div class="node-name">MLOps & Model Lifecycle</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Experiment tracking</div>
+                        <div class="topics">
+                            <span class="topic key">MLflow</span>
+                            <span class="topic">Weights & Biases</span>
+                            <span class="topic">Experiment versioning</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Model serving</div>
+                        <div class="topics">
+                            <span class="topic key">Model Serialization (ONNX, TorchScript)</span>
+                            <span class="topic">BentoML</span>
+                            <span class="topic">Triton Inference Server</span>
+                            <span class="topic">REST API for models (FastAPI)</span>
+                            <span class="topic">Batch vs Real-time inference</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Infrastructure</div>
+                        <div class="topics">
+                            <span class="topic key">Docker</span>
+                            <span class="topic key">Kubernetes</span>
+                            <span class="topic key">AWS / GCP</span>
+                            <span class="topic">CI/CD for ML</span>
+                            <span class="topic">GPU Management</span>
+                            <span class="topic">Model Monitoring & Drift</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x21C4;</div>
+                    <div class="node-name">Data Engineering for ML</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Streaming & real-time</div>
+                        <div class="topics">
+                            <span class="topic key">Apache Kafka</span>
+                            <span class="topic">MQTT</span>
+                            <span class="topic key">WebSocket</span>
+                            <span class="topic">Event-driven architecture</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Data management</div>
+                        <div class="topics">
+                            <span class="topic">Feature Stores</span>
+                            <span class="topic">Data Versioning (DVC)</span>
+                            <span class="topic">Data Labeling Pipelines</span>
+                            <span class="topic">PostgreSQL / TimescaleDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        Human Managed &mdash; Intelligence Team Learning Map &mdash; Generated February 2026
+    </div>
+
+</div>
+
+<script>
+function toggleNode(node) {
+    node.classList.toggle('expanded');
+}
+
+function expandAll() {
+    document.querySelectorAll('.node').forEach(n => n.classList.add('expanded'));
+}
+
+function collapseAll() {
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('expanded'));
+}
+</script>
+
+</body>
+</html>
