@@ -718,6 +718,7 @@
                         <span class="topic-pill key">Backpropagation</span>
                         <span class="topic-pill key">Activation Functions (ReLU, Sigmoid, Softmax)</span>
                         <span class="topic-pill key">Cross-Entropy Loss</span>
+                        <span class="topic-pill key">Entropy & KL Divergence</span>
                     </div>
                     <div class="step-meta">
                         <span class="meta-tag tag-prereq">Needs: Linear Algebra, Calculus, Optimization, NumPy</span>
@@ -775,6 +776,29 @@
                 </div>
             </div>
 
+            <div class="step">
+                <div class="step-number">15</div>
+                <div class="step-content">
+                    <h3>Embeddings & Representation Learning</h3>
+                    <p>
+                        Before specializing, understand the universal concept: turning things (words, images, graph nodes)
+                        into dense vectors that capture meaning. Learn Word2Vec, then understand how embeddings
+                        generalize to every domain. This concept is the connective tissue between CV, NLP, and graphs.
+                    </p>
+                    <div class="topics-inline">
+                        <span class="topic-pill key">Dense Vector Representations</span>
+                        <span class="topic-pill key">Word2Vec / GloVe</span>
+                        <span class="topic-pill key">Cosine Similarity</span>
+                        <span class="topic-pill">Image Embeddings</span>
+                        <span class="topic-pill">Vector Databases</span>
+                    </div>
+                    <div class="step-meta">
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                        <span class="meta-tag tag-unlocks">Unlocks: RAG, Knowledge Graphs, Feature understanding in CNNs/Transformers</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -796,7 +820,7 @@
         <div class="steps">
 
             <div class="step">
-                <div class="step-number">15</div>
+                <div class="step-number">16</div>
                 <div class="step-content">
                     <h3>CNNs (Convolutional Neural Networks)</h3>
                     <p>
@@ -812,14 +836,14 @@
                         <span class="topic-pill key">ResNet (skip connections)</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-15</span>
                         <span class="meta-tag tag-unlocks">Unlocks: Computer Vision, Object Detection</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">16</div>
+                <div class="step-number">17</div>
                 <div class="step-content">
                     <h3>RNNs (Recurrent Neural Networks)</h3>
                     <p>
@@ -835,14 +859,14 @@
                         <span class="topic-pill">Seq2Seq</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Steps 12-14</span>
+                        <span class="meta-tag tag-prereq">Needs: Steps 12-15</span>
                         <span class="meta-tag tag-unlocks">Unlocks: Transformers (understanding why attention replaced recurrence)</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">17</div>
+                <div class="step-number">18</div>
                 <div class="step-content">
                     <h3>Transformers & Attention</h3>
                     <p>
@@ -861,14 +885,14 @@
                         <span class="topic-pill">Residual Connections</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Steps 15-16 (CNNs for context, RNNs for motivation)</span>
+                        <span class="meta-tag tag-prereq">Needs: Steps 16-17 (CNNs for context, RNNs for motivation)</span>
                         <span class="meta-tag tag-unlocks">Unlocks: LLMs, Vision Transformers, all modern AI</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">18</div>
+                <div class="step-number">19</div>
                 <div class="step-content">
                     <h3>Generative Models</h3>
                     <p>
@@ -914,15 +938,15 @@
             <div class="fork-paths">
                 <div class="fork-path" style="border-left: 3px solid #2563eb;">
                     <h4 style="color: #60a5fa;">Pod A: Perception & Spatial</h4>
-                    <p style="color: var(--text-dim);">Steps 19 &rarr; 20 (Computer Vision &rarr; 3D/Spatial)</p>
+                    <p style="color: var(--text-dim);">Steps 20 &rarr; 21 (Computer Vision &rarr; 3D/Spatial)</p>
                 </div>
                 <div class="fork-path" style="border-left: 3px solid #38a169;">
                     <h4 style="color: #6ee7b7;">Pod B: Platform & Data</h4>
-                    <p style="color: var(--text-dim);">Steps 22 &rarr; 24 (Time Series &rarr; Knowledge Graphs)</p>
+                    <p style="color: var(--text-dim);">Steps 23 &rarr; 25 (Time Series &rarr; Knowledge Graphs)</p>
                 </div>
                 <div class="fork-path" style="border-left: 3px solid #9f7aea;">
                     <h4 style="color: #c4b5fd;">Pod C: Intelligence & Autonomy</h4>
-                    <p style="color: var(--text-dim);">Steps 21 &rarr; 23 (NLP/LLMs &rarr; RL/Simulation)</p>
+                    <p style="color: var(--text-dim);">Steps 22 &rarr; 24 (NLP/LLMs &rarr; RL/Simulation)</p>
                 </div>
             </div>
         </div>
@@ -930,15 +954,19 @@
         <div class="steps">
 
             <div class="step">
-                <div class="step-number">19</div>
+                <div class="step-number">20</div>
                 <div class="step-content">
                     <h3>Computer Vision</h3>
                     <p>
-                        Start with image classification (apply CNNs from Step 15), then object detection
-                        (YOLO, bounding boxes, IoU, NMS), then segmentation. Move to multi-view geometry:
+                        Start with classical CV: feature detection (SIFT/ORB), feature matching, and COLMAP
+                        &mdash; these are prerequisites for 3D reconstruction pipelines including NeRF.
+                        Then neural methods: image classification (apply CNNs from Step 16), object detection
+                        (YOLO, bounding boxes, IoU, NMS), segmentation. Then multi-view geometry:
                         camera calibration, stereo vision, depth estimation, structure from motion.
                     </p>
                     <div class="topics-inline">
+                        <span class="topic-pill key">Feature Detection (SIFT, ORB)</span>
+                        <span class="topic-pill key">Feature Matching &amp; COLMAP</span>
                         <span class="topic-pill key">Object Detection (YOLO)</span>
                         <span class="topic-pill key">Segmentation</span>
                         <span class="topic-pill key">Camera Calibration</span>
@@ -948,14 +976,14 @@
                         <span class="topic-pill">Vision Transformers</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: CNNs (Step 15)</span>
+                        <span class="meta-tag tag-prereq">Needs: CNNs (Step 16)</span>
                         <span class="meta-tag tag-project">Used in: spatial-asset-detection Phases 1-3</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">20</div>
+                <div class="step-number">21</div>
                 <div class="step-content">
                     <h3>3D & Spatial Computing</h3>
                     <p>
@@ -972,14 +1000,14 @@
                         <span class="topic-pill">IFC / BIM</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Computer Vision (Step 19), Linear Algebra (deeply)</span>
+                        <span class="meta-tag tag-prereq">Needs: Computer Vision (Step 20), Linear Algebra (deeply)</span>
                         <span class="meta-tag tag-project">Used in: spatial-asset-detection Phases 3-4</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">21</div>
+                <div class="step-number">22</div>
                 <div class="step-content">
                     <h3>NLP & Large Language Models</h3>
                     <p>
@@ -998,14 +1026,14 @@
                         <span class="topic-pill">Vector Databases</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Transformers (Step 17)</span>
+                        <span class="meta-tag tag-prereq">Needs: Transformers (Step 18)</span>
                         <span class="meta-tag tag-project">Used in: eyark.ai, seyark.ai agent systems</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">22</div>
+                <div class="step-number">23</div>
                 <div class="step-content">
                     <h3>Time Series & Forecasting</h3>
                     <p>
@@ -1023,14 +1051,14 @@
                         <span class="topic-pill">Predictive Maintenance</span>
                     </div>
                     <div class="step-meta">
-                        <span class="meta-tag tag-prereq">Needs: Classical ML (Step 11), RNNs (Step 16)</span>
+                        <span class="meta-tag tag-prereq">Needs: Classical ML (Step 11), RNNs (Step 17)</span>
                         <span class="meta-tag tag-project">Used in: DSM Deviation Forecaster, IoT pipeline</span>
                     </div>
                 </div>
             </div>
 
             <div class="step">
-                <div class="step-number">23</div>
+                <div class="step-number">24</div>
                 <div class="step-content">
                     <h3>Reinforcement Learning & Simulation</h3>
                     <p>
@@ -1057,7 +1085,7 @@
             </div>
 
             <div class="step">
-                <div class="step-number">24</div>
+                <div class="step-number">25</div>
                 <div class="step-content">
                     <h3>Knowledge Graphs & GNNs</h3>
                     <p>
@@ -1101,7 +1129,7 @@
         <div class="steps">
 
             <div class="step">
-                <div class="step-number">25</div>
+                <div class="step-number">26</div>
                 <div class="step-content">
                     <h3>MLOps & Deployment</h3>
                     <p>
@@ -1125,7 +1153,7 @@
             </div>
 
             <div class="step">
-                <div class="step-number">26</div>
+                <div class="step-number">27</div>
                 <div class="step-content">
                     <h3>Data Engineering for ML</h3>
                     <p>

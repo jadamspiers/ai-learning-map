@@ -396,6 +396,7 @@
     <div class="subtitle">
         Everything you need to learn, from first principles to the systems we build.
         Each layer builds on the one below it. Click any node to expand.
+        <br><a href="learning-path.html" style="color: #60a5fa; text-decoration: none; font-size: 0.9rem;">View the ordered Learning Path (27 steps) &rarr;</a>
     </div>
     <div class="reading-guide">
         <div class="guide-item"><div class="guide-dot" style="background: var(--math);"></div> Mathematics</div>
@@ -868,6 +869,15 @@
                         </div>
                     </div>
                     <div class="topic-group">
+                        <div class="topic-group-label">Information Theory (needed for loss functions &amp; generative models)</div>
+                        <div class="topics">
+                            <span class="topic key">Entropy</span>
+                            <span class="topic key">Cross-Entropy</span>
+                            <span class="topic key">KL Divergence</span>
+                            <span class="topic">Mutual Information</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
                         <div class="topic-group-label">Optimizers</div>
                         <div class="topics">
                             <span class="topic key">SGD</span>
@@ -958,6 +968,47 @@
                     <div class="why-learn">
                         <strong>Why:</strong> PyTorch is the framework we use. YOLO (our detection model), RL policies,
                         and LLM fine-tuning all run on PyTorch. Learn to think in tensors and autograd.
+                    </div>
+                </div>
+            </div>
+
+            <div class="node" onclick="toggleNode(this)">
+                <div class="node-header">
+                    <div class="node-icon">&#x27A4;</div>
+                    <div class="node-name">Embeddings & Representation Learning</div>
+                    <div class="node-toggle">&#9654;</div>
+                </div>
+                <div class="node-body">
+                    <div class="topic-group">
+                        <div class="topic-group-label">Core concept</div>
+                        <div class="topics">
+                            <span class="topic key">Dense Vector Representations</span>
+                            <span class="topic key">Embedding Spaces</span>
+                            <span class="topic">Similarity (cosine, euclidean)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Text embeddings</div>
+                        <div class="topics">
+                            <span class="topic key">Word2Vec</span>
+                            <span class="topic key">GloVe</span>
+                            <span class="topic">Contextual Embeddings (BERT)</span>
+                            <span class="topic">Sentence Embeddings</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Beyond text</div>
+                        <div class="topics">
+                            <span class="topic">Image Embeddings (CNN features)</span>
+                            <span class="topic">Graph Embeddings (node2vec)</span>
+                            <span class="topic key">Vector Databases</span>
+                            <span class="topic">Multi-modal Embeddings (CLIP)</span>
+                        </div>
+                    </div>
+                    <div class="why-learn">
+                        <strong>Why:</strong> Embeddings are how models represent meaning as numbers.
+                        RAG retrieval, knowledge graph node features, YOLO's feature maps, and LLM token
+                        representations are all embeddings. This concept bridges every specialization.
                     </div>
                 </div>
             </div>
@@ -1164,11 +1215,21 @@
                 </div>
                 <div class="node-body">
                     <div class="topic-group">
-                        <div class="topic-group-label">Image-level tasks</div>
+                        <div class="topic-group-label">Classical CV foundations (before neural methods)</div>
+                        <div class="topics">
+                            <span class="topic key">OpenCV</span>
+                            <span class="topic">Image Preprocessing (resize, crop, normalize)</span>
+                            <span class="topic key">Feature Detection (SIFT, ORB)</span>
+                            <span class="topic key">Feature Matching</span>
+                            <span class="topic">Edge Detection (Canny)</span>
+                            <span class="topic">Histogram of Gradients (HOG)</span>
+                            <span class="topic key">COLMAP (SfM pipeline)</span>
+                        </div>
+                    </div>
+                    <div class="topic-group">
+                        <div class="topic-group-label">Image-level neural tasks</div>
                         <div class="topics">
                             <span class="topic key">Image Classification</span>
-                            <span class="topic">Image Preprocessing (resize, crop, normalize)</span>
-                            <span class="topic">OpenCV</span>
                         </div>
                     </div>
                     <div class="topic-group">
